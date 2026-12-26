@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VMTPS - Terrassement, travaux publics, assainissement, transport et aménagements extérieurs dans le Nord.">
+    <title>VMTPS | Terrassement & Travaux publics</title>
+    <style>
+        :root {
+            --navy: #101d2b;
+            --navy-2: #172a3d;
+            --yellow: #f5b829;
+            --yellow-dark: #d99b12;
+            --ink: #17212b;
+            --muted: #687482;
+            --paper: #f5f6f7;
+            --white: #fff;
+            --line: #e5e8eb;
+            --radius: 14px;
+            --shadow: 0 18px 45px rgba(16,29,43,.12);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--ink); background: var(--white); line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        .container { width: min(1160px, calc(100% - 44px)); margin: auto; }
+        .topbar { background: #0b1520; color: #c8d0d8; font-size: .82rem; }
+        .topbar-inner { display:flex; justify-content:space-between; gap:18px; padding:9px 0; }
+        .topbar strong { color: var(--yellow); font-weight:700; }
+        header { position: sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter: blur(12px); border-bottom:1px solid var(--line); }
+        .nav { min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+        .brand { display:flex; align-items:center; gap:12px; min-width:max-content; }
+        .brand-mark { width:48px; height:48px; display:grid; place-items:center; background:var(--yellow); color:var(--navy); font-weight:950; font-size:1.05rem; letter-spacing:-1px; clip-path: polygon(0 0,100% 0,100% 76%,76% 100%,0 100%); }
+        .brand-name { color:var(--navy); font-size:1.35rem; font-weight:950; letter-spacing:.09em; line-height:1.05; }
+        .brand-sub { display:block; font-size:.59rem; color:#77818b; font-weight:800; letter-spacing:.17em; margin-top:5px; }
+        .nav-links { display:flex; align-items:center; gap:27px; font-size:.9rem; font-weight:700; color:#3d4a57; }
+        .nav-links a:hover { color:var(--yellow-dark); }
+        .nav-cta, .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:13px 20px; background:var(--yellow); color:var(--navy); font-weight:850; border-radius:5px; transition:.2s ease; border:0; cursor:pointer; }
+        .nav-cta:hover, .btn:hover { background:#ffca4c; transform:translateY(-2px); }
+        .menu-toggle { display:none; border:0; background:transparent; font-size:1.7rem; color:var(--navy); cursor:pointer; }
+        .hero { position:relative; isolation:isolate; min-height:610px; display:flex; align-items:center; overflow:hidden; color:white; background:linear-gradient(90deg,rgba(8,18,28,.94) 0%,rgba(8,18,28,.79) 48%,rgba(8,18,28,.24) 100%), url("images/tractopelle-VMTPS.png") center/cover no-repeat, var(--navy); }
+        .hero:after { content:""; position:absolute; z-index:-1; right:-110px; bottom:-210px; width:540px; height:540px; border:75px solid rgba(245,184,41,.14); border-radius:50%; }
+        .hero-content { max-width:700px; padding:90px 0 105px; }
+        .eyebrow { display:inline-flex; align-items:center; gap:10px; color:var(--yellow); font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; font-weight:900; margin-bottom:22px; }
+        .eyebrow:before { content:""; width:30px; height:3px; background:var(--yellow); }
+        h1 { font-size:clamp(2.7rem,6vw,5.1rem); line-height:1.02; letter-spacing:-.055em; max-width:760px; margin-bottom:24px; }
+        h1 span { color:var(--yellow); }
+        .hero p { color:#d5dce3; max-width:560px; font-size:1.08rem; margin-bottom:34px; }
+        .hero-actions { display:flex; flex-wrap:wrap; gap:14px; }
+        .btn-outline { display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; border:1px solid rgba(255,255,255,.5); border-radius:5px; color:white; font-weight:800; }
+        .btn-outline:hover { background:rgba(255,255,255,.12); }
+        .hero-note { margin-top:50px; display:flex; align-items:center; gap:14px; color:#cbd3db; font-size:.85rem; }
+        .hero-note b { color:white; }
+        .hero-note .dot { width:9px; height:9px; border-radius:50%; background:var(--yellow); box-shadow:0 0 0 6px rgba(245,184,41,.15); }
+        .intro-strip { background:var(--yellow); color:var(--navy); }
+        .strip-inner { min-height:94px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+        .strip-inner strong { font-size:1.18rem; letter-spacing:-.02em; }
+        .strip-inner span { font-size:.9rem; font-weight:650; }
+        section { padding:100px 0; }
+        .section-head { max-width:680px; margin-bottom:42px; }
+        .kicker { color:var(--yellow-dark); text-transform:uppercase; letter-spacing:.16em; font-size:.75rem; font-weight:950; margin-bottom:12px; }
+        h2 { color:var(--navy); font-size:clamp(2rem,4vw,3.1rem); line-height:1.1; letter-spacing:-.045em; margin-bottom:16px; }
+        .section-head p { color:var(--muted); font-size:1.02rem; }
+        .services { background:var(--paper); }
+        .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+        .service-card { background:white; border:1px solid #e9ecef; padding:28px; border-radius:var(--radius); min-height:220px; transition:.25s ease; }
+        .service-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); border-color:transparent; }
+        .service-icon { width:48px; height:48px; display:grid; place-items:center; background:#fff4d8; color:#8d6200; border-radius:10px; font-size:1.35rem; margin-bottom:22px; }
+        .service-card h3 { color:var(--navy); font-size:1.15rem; margin-bottom:9px; }
+        .service-card p { color:var(--muted); font-size:.92rem; }
+        .about-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:70px; }
+        .about-visual { min-height:470px; position:relative; border-radius:var(--radius); overflow:hidden; background:linear-gradient(145deg,rgba(16,29,43,.12),rgba(16,29,43,.3)),url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1100&q=85") center/cover, #9ba6ae; }
+        .about-visual:after { content:"VMTPS"; position:absolute; bottom:24px; left:25px; color:white; font-size:2.2rem; font-weight:950; letter-spacing:.12em; text-shadow:0 3px 15px #0008; }
+        .about-stamp { position:absolute; right:-15px; bottom:35px; background:var(--yellow); color:var(--navy); padding:19px 25px; font-weight:900; border-radius:8px; box-shadow:var(--shadow); }
+        .about-copy p { color:var(--muted); margin:0 0 18px; }
+        .check-list { list-style:none; display:grid; gap:12px; margin:26px 0 30px; }
+        .check-list li { display:flex; gap:12px; align-items:flex-start; font-weight:750; color:#34414d; }
+        .check-list li:before { content:"✓"; display:grid; place-items:center; flex:0 0 23px; height:23px; background:#fff1c9; color:#8a6100; border-radius:50%; font-size:.8rem; font-weight:950; }
+        .band { background:var(--navy); color:white; padding:65px 0; }
+        .band-inner { display:flex; justify-content:space-between; align-items:center; gap:35px; }
+        .band h2 { color:white; margin:0 0 10px; font-size:clamp(1.8rem,3vw,2.55rem); }
+        .band p { color:#bac5cf; }
+        .band .btn { flex-shrink:0; }
+        .work { background:#fff; }
+        .work-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:18px; }
+        .work-tile { min-height:270px; border-radius:var(--radius); overflow:hidden; position:relative; background-size:cover; background-position:center; }
+        .work-tile:first-child { min-height:410px; background-image:linear-gradient(0deg,rgba(8,18,28,.85),transparent 70%),url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=85"); }
+        .work-side { display:grid; gap:18px; }
+        .work-tile:nth-child(2) { background-image:linear-gradient(0deg,rgba(8,18,28,.85),transparent 70%),url("https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=85"); }
+        .work-tile:nth-child(3) { background-image:linear-gradient(0deg,rgba(8,18,28,.85),transparent 70%),url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85"); }
+        .tile-label { position:absolute; left:25px; bottom:22px; color:white; }
+        .tile-label small { color:var(--yellow); font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
+        .tile-label h3 { font-size:1.35rem; }
+        .contact { background:var(--paper); }
+        .contact-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:55px; align-items:start; }
+        .contact-info p { color:var(--muted); margin-bottom:26px; }
+        .contact-detail { padding:17px 0; border-bottom:1px solid var(--line); }
+        .contact-detail small { color:var(--yellow-dark); font-weight:900; letter-spacing:.1em; text-transform:uppercase; }
+        .contact-detail strong { display:block; color:var(--navy); margin-top:4px; }
+        .contact-form { background:white; padding:32px; border-radius:var(--radius); box-shadow:0 10px 35px rgba(16,29,43,.06); }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+        label { display:block; color:#34414d; font-size:.82rem; font-weight:800; margin-bottom:7px; }
+        input, select, textarea { width:100%; border:1px solid #dfe4e8; border-radius:6px; padding:13px 14px; font:inherit; color:var(--ink); background:#fff; margin-bottom:17px; outline:none; }
+        input:focus, select:focus, textarea:focus { border-color:var(--yellow-dark); box-shadow:0 0 0 3px #f5b82930; }
+        textarea { min-height:125px; resize:vertical; }
+        .form-note { color:#7b858e; font-size:.78rem; margin-top:12px; }
+        footer { background:#0b1520; color:#aeb9c3; padding:35px 0; }
+        .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:25px; }
+        footer .brand-name { color:white; }
+        footer .brand-sub { color:#87939e; }
+        footer p { font-size:.82rem; }
+        .footer-links { display:flex; gap:20px; font-size:.82rem; }
+        .footer-links a:hover { color:var(--yellow); }
+        @media (max-width: 900px) {
+            .nav-links { gap:15px; font-size:.82rem; }
+            .nav-cta { padding:11px 14px; font-size:.85rem; }
+            .about-grid { gap:38px; }
+            .service-grid { grid-template-columns:repeat(2,1fr); }
+        }
+        @media (max-width: 700px) {
+            .topbar-inner { justify-content:center; text-align:center; }
+            .topbar-inner span:last-child { display:none; }
+            .nav { min-height:72px; }
+            .menu-toggle { display:block; }
+            .nav-cta { display:none; }
+            .nav-links { display:none; position:absolute; top:72px; left:0; right:0; background:white; padding:20px 24px 25px; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:18px; }
+            .nav-links.open { display:flex; }
+            .hero { min-height:570px; background-position:58% center; }
+            .hero-content { padding:75px 0 80px; }
+            .hero p { font-size:1rem; }
+            .strip-inner { padding:22px 0; align-items:flex-start; flex-direction:column; gap:5px; }
+            section { padding:72px 0; }
+            .service-grid { grid-template-columns:1fr; }
+            .about-grid, .contact-grid, .work-grid { grid-template-columns:1fr; gap:32px; }
+            .about-visual { min-height:340px; }
+            .work-tile:first-child { min-height:300px; }
+            .work-side { grid-template-columns:1fr 1fr; }
+            .work-side .work-tile { min-height:210px; }
+            .band-inner { align-items:flex-start; flex-direction:column; }
+            .form-row { grid-template-columns:1fr; gap:0; }
+            .contact-form { padding:23px; }
+            .footer-inner { align-items:flex-start; flex-direction:column; }
+            .footer-links { flex-wrap:wrap; }
+        }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <div class="container topbar-inner">
+        <span><strong>VMTPS</strong> — Terrassement & travaux publics</span>
+        <span>Implantée à Haut-Lieu · Nord (59)</span>
+    </div>
+</div>
+
+<header>
+    <div class="container nav">
+        <a class="brand" href="#accueil" aria-label="VMTPS - Accueil">
+            <img class="brand-mark" src="images/logo-vmtps.jpg" alt="Logo VMTPS">
+            <span>
+                <span class="brand-name">VMTPS</span>
+                <span class="brand-sub">CONSTRUISONS L'AVENIR ENSEMBLE</span>
+            </span>
+        </a>
+        <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+        <nav class="nav-links" id="navLinks">
+            <a href="#accueil" onclick="closeMenu()">Accueil</a>
+            <a href="#prestations" onclick="closeMenu()">Nos prestations</a>
+            <a href="#entreprise" onclick="closeMenu()">L'entreprise</a>
+            <a href="#realisations" onclick="closeMenu()">Réalisations</a>
+            <a href="#contact" onclick="closeMenu()">Contact</a>
+        </nav>
+        <a class="nav-cta" href="#contact">Parlons de votre projet <span>↗</span></a>
+    </div>
+</header>
+
+
+<main>
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-content">
+                <div class="eyebrow">Votre partenaire travaux dans le Nord</div>
+                <h1>Le terrain de vos projets.<br><span>Notre métier.</span></h1>
+                <p>Terrassement, assainissement, transport et aménagements extérieurs : VMTPS vous accompagne dans vos projets avec des solutions adaptées à vos besoins.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="#prestations">Découvrir nos prestations <span>→</span></a>
+                    <a class="btn-outline" href="#contact">Nous contacter</a>
+                </div>
+                <div class="hero-note"><span class="dot"></span><span><b>VMTPS</b> · Haut-Lieu, Hauts-de-France</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="intro-strip">
+        <div class="container strip-inner">
+            <strong>Des solutions concrètes, du terrain au résultat.</strong>
+            <span>Terrassement · Assainissement · Transport · Aménagements</span>
+        </div>
+    </div>
+
+    <section class="services" id="prestations">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker">Nos domaines d'intervention</div>
+                <h2>Un savoir-faire au service de vos chantiers.</h2>
+                <p>Des prestations complémentaires pour répondre à différents besoins, de la préparation du terrain à l'aménagement de vos espaces.</p>
+            </div>
+            <div class="service-grid">
+                <article class="service-card"><div class="service-icon">▰</div><h3>Terrassement</h3><p>Préparation, nivellement et travaux de terrain pour donner vie à vos projets.</p></article>
+                <article class="service-card"><div class="service-icon">◉</div><h3>Assainissement</h3><p>Des travaux liés à la gestion et à l'évacuation des eaux, adaptés à votre terrain.</p></article>
+                <article class="service-card"><div class="service-icon">▤</div><h3>Transport</h3><p>Des solutions de transport au service de vos besoins et de vos chantiers.</p></article>
+                <article class="service-card"><div class="service-icon">❄</div><h3>Déneigement</h3><p>Une prestation pensée pour faciliter l'accès et la circulation en période hivernale.</p></article>
+                <article class="service-card"><div class="service-icon">⌁</div><h3>Broyage & élagage</h3><p>Entretien et intervention sur les espaces végétalisés et leurs abords.</p></article>
+                <article class="service-card"><div class="service-icon">⌂</div><h3>Aménagements extérieurs</h3><p>Valorisation des extérieurs, espaces verts et aménagements autour de vos projets.</p></article>
+                <article class="service-card"><div class="service-icon">⌗</div><h3>Réseaux divers</h3><p>Interventions autour des réseaux et des équipements nécessaires à vos aménagements.</p></article>
+                <article class="service-card"><div class="service-icon">＋</div><h3>Prestations sur mesure</h3><p>Un besoin particulier ? Échangeons pour étudier votre demande et votre chantier.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <section id="entreprise">
+        <div class="container about-grid">
+            <div class="about-visual"><div class="about-stamp">VMTPS<br><small>HAUT-LIEU · 59</small></div></div>
+            <div class="about-copy">
+                <div class="kicker">L'entreprise</div>
+                <h2>Une entreprise de terrain, proche de vos projets.</h2>
+                <p>Basée à Haut-Lieu, dans le département du Nord, VMTPS intervient dans le domaine du terrassement et des travaux associés.</p>
+                <p>Chaque projet est différent. L'objectif : comprendre votre besoin et vous proposer une réponse adaptée, avec un accompagnement clair à chaque étape.</p>
+                <ul class="check-list">
+                    <li>Une gamme de prestations complémentaires</li>
+                    <li>Une entreprise implantée dans le Nord</li>
+                    <li>Des solutions adaptées à votre chantier</li>
+                </ul>
+                <a class="btn" href="#contact">Présentez-nous votre projet <span>→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="band">
+        <div class="container band-inner">
+            <div><h2>Un projet en tête ? Parlons-en.</h2><p>Décrivez-nous votre besoin : nous pourrons échanger sur votre projet.</p></div>
+            <a class="btn" href="#contact">Demander des informations <span>↗</span></a>
+        </div>
+    </section>
+
+    <section class="work" id="realisations">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker">Sur le terrain</div>
+                <h2>Nos métiers en images.</h2>
+                <p>Quelques visuels d'ambiance pour illustrer les domaines d'activité. Ils seront remplacés par les photos des véritables chantiers VMTPS.</p>
+            </div>
+            <div class="work-grid">
+                <div class="work-tile"><div class="tile-label"><small>Travaux publics</small><h3>Préparer le terrain</h3></div></div>
+                <div class="work-side">
+                    <div class="work-tile"><div class="tile-label"><small>Transport</small><h3>Accompagner le chantier</h3></div></div>
+                    <div class="work-tile"><div class="tile-label"><small>Aménagement</small><h3>Valoriser les espaces</h3></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container contact-grid">
+            <div class="contact-info">
+                <div class="kicker">Contact</div>
+                <h2>Parlons de votre projet.</h2>
+                <p>Vous avez une question ou souhaitez présenter un chantier ? Contactez VMTPS pour échanger sur votre besoin.</p>
+                <div class="contact-detail"><small>Localisation</small><strong>Haut-Lieu · 59440 · Nord</strong></div>
+                <div class="contact-detail"><small>Activité</small><strong>Terrassement & travaux publics</strong></div>
+                <div class="contact-detail"><small>Coordonnées</small><strong>Informations de contact à compléter</strong></div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Formulaire de démonstration : ajoutez une adresse e-mail ou un service de formulaire avant la mise en ligne.');">
+                <div class="form-row">
+                    <div><label for="name">Votre nom</label><input id="name" name="name" placeholder="Nom et prénom" required></div>
+                    <div><label for="email">Votre e-mail</label><input id="email" name="email" type="email" placeholder="nom@exemple.fr" required></div>
+                </div>
+                <div class="form-row">
+                    <div><label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" placeholder="Votre numéro"></div>
+                    <div><label for="subject">Votre demande</label><select id="subject" name="subject"><option>Choisir une prestation</option><option>Terrassement</option><option>Assainissement</option><option>Transport</option><option>Déneigement</option><option>Aménagement extérieur</option><option>Autre demande</option></select></div>
+                </div>
+                <label for="message">Votre message</label>
+                <textarea id="message" name="message" placeholder="Décrivez votre projet..." required></textarea>
+                <button class="btn" type="submit">Envoyer ma demande <span>→</span></button>
+                <p class="form-note">Prototype : le formulaire est visuel et devra être relié à une adresse e-mail ou à un service d'envoi avant publication.</p>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <a class="brand" href="#accueil"><span class="brand-mark">VM</span><span><span class="brand-name">VMTPS</span><span class="brand-sub">TERRASSEMENT · TRAVAUX PUBLICS</span></span></a>
+        <p>© <span id="year"></span> VMTPS — Tous droits réservés.</p>
+        <div class="footer-links"><a href="#prestations">Prestations</a><a href="#entreprise">L'entreprise</a><a href="#contact">Contact</a></div>
+    </div>
+</footer>
+<script>
+    function toggleMenu() {
+        const nav = document.getElementById('navLinks');
+        const button = document.querySelector('.menu-toggle');
+        const opened = nav.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(opened));
+        button.textContent = opened ? '×' : '☰';
+    }
+    function closeMenu() {
+        document.getElementById('navLinks').classList.remove('open');
+        const button = document.querySelector('.menu-toggle');
+        button.setAttribute('aria-expanded', 'false');
+        button.textContent = '☰';
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
