@@ -86,10 +86,23 @@
         .work { background:#fff; }
         .work-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:18px; }
         .work-tile { min-height:270px; border-radius:var(--radius); overflow:hidden; position:relative; background-size:cover; background-position:center; }
-        .work-tile:first-child { min-height:410px; background-image:linear-gradient(0deg,rgba(8,18,28,.85),transparent 70%),url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=85"); }
+        /* Grande tuile de gauche (Eaux pluviales) */
+        .work-grid > .work-tile:first-child {
+            min-height:410px;
+            background-image:linear-gradient(0deg,rgba(8,18,28,.85),transparent 70%),url("images/avhelpe.jpg");
+        }
         .work-side { display:grid; gap:18px; }
-        .work-tile:nth-child(2) { background-image:linear-gradient(0deg,rgba(8,18,28,.85),transparent 70%),url("https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=85"); }
-        .work-tile:nth-child(3) { background-image:linear-gradient(0deg,rgba(8,18,28,.85),transparent 70%),url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85"); }
+
+        /* 1ère petite tuile à droite (Aménagement d'une cour) */
+        .work-side .work-tile:nth-child(1) {
+            background-image:linear-gradient(0deg,rgba(8,18,28,.85),transparent 70%),url("images/rempropre.jpg");
+        }
+
+        /* 2ème petite tuile à droite (Aménagement) */
+        .work-side .work-tile:nth-child(2) {
+            background-image:linear-gradient(0deg,rgba(8,18,28,.85),transparent 70%),url("images/renterasse.jpg");
+        }
+
         .tile-label { position:absolute; left:25px; bottom:22px; color:white; }
         .tile-label small { color:var(--yellow); font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
         .tile-label h3 { font-size:1.35rem; }
@@ -101,6 +114,7 @@
         .contact-detail strong { display:block; color:var(--navy); margin-top:4px; }
         .contact-form { background:white; padding:32px; border-radius:var(--radius); box-shadow:0 10px 35px rgba(16,29,43,.06); }
         .form-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+        label { display:block; color:#34414d; font-size:.82rem; font-weight:800; margin-bottom:7px; }
         label { display:block; color:#34414d; font-size:.82rem; font-weight:800; margin-bottom:7px; }
         input, select, textarea { width:100%; border:1px solid #dfe4e8; border-radius:6px; padding:13px 14px; font:inherit; color:var(--ink); background:#fff; margin-bottom:17px; outline:none; }
         input:focus, select:focus, textarea:focus { border-color:var(--yellow-dark); box-shadow:0 0 0 3px #f5b82930; }
@@ -162,12 +176,18 @@
         .service-img {
             width: 100%;
             height: 170px;
-            object-fit: cover; /* Recadre l'image sans la déformer */
+            object-fit: cover;
             display: block;
         }
         .service-body {
             padding: 24px 28px 28px;
         }
+
+        .work-more {
+            margin-top: 38px;
+            text-align: center;
+        }
+
 
     </style>
 </head>
@@ -337,17 +357,26 @@
         <div class="container">
             <div class="section-head">
                 <div class="kicker">Sur le terrain</div>
-                <h2>Nos métiers en images.</h2>
-                <p>Quelques visuels d'ambiance pour illustrer les domaines d'activité. Ils seront remplacés par les photos des véritables chantiers VMTPS.</p>
+                <h2>Quelques réalisations</h2>
+                <p>Découvrez quelques-uns des chantiers réalisés par VMTPS</p>
             </div>
             <div class="work-grid">
-                <div class="work-tile"><div class="tile-label"><small>Travaux publics</small><h3>Préparer le terrain</h3></div></div>
+                <div class="work-tile"><div class="tile-label"><small>Gestion des eaux pluviales – Contournement d'Avesnes-sur-Helpe</small><h3>Travaux de terrassement et aménagement d'ouvrages destinés à la collecte et à l'évacuation des eaux pluviales.</h3></div></div>
                 <div class="work-side">
-                    <div class="work-tile"><div class="tile-label"><small>Transport</small><h3>Accompagner le chantier</h3></div></div>
-                    <div class="work-tile"><div class="tile-label"><small>Aménagement</small><h3>Valoriser les espaces</h3></div></div>
+                    <div class="work-tile"><div class="tile-label"><small>Aménagement et remise en état d'une cour</small><h3></h3></div></div>
+                    <div class="work-tile"><div class="tile-label"><small>Rénovation d'une terrasse en pierre bleue</small><h3>Valoriser les espaces</h3></div></div>
                 </div>
             </div>
+
+            <!-- Bouton ajouté ici -->
+            <div class="work-more">
+                <a class="btn" href="realisations.html">Voir toutes nos réalisations <span>→</span></a>
+            </div>
         </div>
+    </section>
+
+    </div>
+
     </section>
 
     <section class="contact" id="contact">
@@ -372,7 +401,6 @@
                 <label for="message">Votre message</label>
                 <textarea id="message" name="message" placeholder="Décrivez votre projet..." required></textarea>
                 <button class="btn" type="submit">Envoyer ma demande <span>→</span></button>
-                <p class="form-note">Prototype : le formulaire est visuel et devra être relié à une adresse e-mail ou à un service d'envoi avant publication.</p>
             </form>
         </div>
     </section>
@@ -380,11 +408,18 @@
 
 <footer>
     <div class="container footer-inner">
-        <a class="brand" href="#accueil"><span class="brand-mark">VM</span><span><span class="brand-name">VMTPS</span><span class="brand-sub">TERRASSEMENT · TRAVAUX PUBLICS</span></span></a>
+        <a class="brand" href="#accueil" aria-label="VMTPS - Accueil">
+            <img class="brand-mark" src="images/logo-vmtps.jpg" alt="Logo VMTPS">
+            <span>
+                <span class="brand-name">VMTPS</span>
+                <span class="brand-sub">TERRASSEMENT · TRAVAUX PUBLICS</span>
+            </span>
+        </a>
         <p>© <span id="year"></span> VMTPS — Tous droits réservés.</p>
         <div class="footer-links"><a href="#prestations">Prestations</a><a href="#entreprise">L'entreprise</a><a href="#contact">Contact</a></div>
     </div>
 </footer>
+
 <script>
     function toggleMenu() {
         const nav = document.getElementById('navLinks');
